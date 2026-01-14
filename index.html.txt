@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AXION Premium Maintenance | Especialistas em Engenharia Automotiva</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-black: #0B0B0B;
+            --dark-graphite: #1A1A1A;
+            --premium-copper: #B87333;
+            --noble-gold: #C9A24D;
+            --tech-light-gray: #D1D1D1;
+            --medium-gray: #8F8F8F;
+            --tech-white: #FFFFFF;
+        }
+
+        body {
+            background-color: var(--deep-black);
+            color: var(--tech-light-gray);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .font-tech { font-family: 'Roboto Mono', monospace; }
+
+        .border-tech { border: 1px solid rgba(184, 115, 51, 0.15); }
+
+        .cta-secondary {
+            background-color: var(--premium-copper);
+            color: var(--tech-white);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .cta-secondary:hover {
+            background-color: var(--noble-gold);
+            transform: translateY(-2px);
+        }
+
+        .glass-card {
+            background: var(--dark-graphite);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: all 0.4s ease;
+        }
+
+        .copper-detail { color: var(--premium-copper); }
+        .gold-detail { color: var(--noble-gold); }
+
+        .brand-card {
+            border-left: 2px solid var(--premium-copper);
+            padding: 2rem;
+            background: linear-gradient(90deg, rgba(26,26,26,1) 0%, rgba(11,11,11,1) 100%);
+            transition: transform 0.3s ease;
+        }
+
+        .brand-card:hover {
+            transform: translateX(10px);
+            background: linear-gradient(90deg, rgba(35,35,35,1) 0%, rgba(11,11,11,1) 100%);
+        }
+
+        .hidden-page { display: none; }
+        
+        .page-fade {
+            animation: pageIn 0.5s ease-out forwards;
+        }
+
+        @keyframes pageIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .protocol-step {
+            position: relative;
+            padding-left: 3rem;
+            border-left: 1px solid rgba(184, 115, 51, 0.3);
+            padding-bottom: 2rem;
+        }
+
+        .protocol-step::before {
+            content: "";
+            position: absolute;
+            left: -5px;
+            top: 0;
+            width: 10px;
+            height: 10px;
+            background: var(--premium-copper);
+            border-radius: 50%;
+        }
+
+        .protocol-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 2px;
+            filter: grayscale(0.4) contrast(1.1);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Gallery Styles */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            background: #000;
+            aspect-ratio: 16/10;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.5;
+            transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .gallery-item:hover img {
+            opacity: 0.9;
+            transform: scale(1.08);
+        }
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 60%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Scrollbar customizada */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--deep-black); }
+        ::-webkit-scrollbar-thumb { background: var(--premium-copper); }
+    </style>
+</head>
+<body>
+
+    <!-- Navegação Fixa -->
+    <header class="fixed w-full z-50 border-b border-white/5 bg-[#0B0B0B]/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div onclick="showPage('home')" class="text-2xl font-black tracking-tighter flex items-center text-white cursor-pointer">
+                AXION<span class="copper-detail ml-1">_</span>
+            </div>
+            <nav class="hidden lg:flex gap-8 text-[11px] font-tech uppercase tracking-widest text-medium-gray">
+                <button onclick="showPage('home')" class="hover:text-white transition">Início</button>
+                <button onclick="showPage('protocolo')" class="hover:text-white transition">O Protocolo</button>
+                <button onclick="showPage('engenharia')" class="hover:text-white transition">Marcas</button>
+                <button onclick="showPage('galeria')" class="hover:text-white transition">Galeria</button>
+            </nav>
+            <div class="flex items-center gap-4">
+                <a href="https://wa.me/5511916319891" target="_blank" class="cta-secondary text-[10px] px-5 py-3 rounded-sm">
+                    Agendar
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- PAGE: HOME -->
+    <main id="page-home" class="page-fade pt-20">
+        <!-- Hero Section -->
+        <section class="relative min-h-[90vh] flex items-center overflow-hidden">
+            <div class="absolute inset-0 bg-[#0B0B0B]">
+                <img src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&q=80&w=2000" class="w-full h-full object-cover opacity-20" alt="Oficina de Engenharia">
+            </div>
+            <div class="relative max-w-7xl mx-auto px-6 py-20">
+                <h1 class="text-5xl md:text-8xl font-black italic text-white leading-none mb-6 uppercase">
+                    Mecânica é <br><span class="copper-detail">Engenharia.</span>
+                </h1>
+                <p class="text-lg md:text-xl max-w-2xl mb-10 text-tech-light-gray font-light">
+                    Dominamos a complexidade dos veículos alemães e suecos. Diagnóstico de precisão para quem exige o padrão nominal de fábrica em Itatiba.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button onclick="showPage('protocolo')" class="cta-secondary px-8 py-4 text-xs">Ver Protocolo AXION</button>
+                    <a href="https://wa.me/5511916319891" target="_blank" class="bg-white text-center text-black font-bold px-8 py-4 text-xs uppercase hover:bg-zinc-200 transition">Falar com Consultor</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Manifesto -->
+        <section class="py-24 bg-zinc-900/30 border-y border-white/5">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid lg:grid-cols-2 gap-16 items-start">
+                    <div>
+                        <h2 class="font-tech text-xs tracking-[0.5em] uppercase copper-detail mb-6">Nossa Visão</h2>
+                        <h3 class="text-3xl font-black text-white italic uppercase mb-8 leading-tight">Manutenção técnica, transparente e responsável.</h3>
+                        <p class="text-medium-gray text-sm leading-relaxed mb-6 text-justify">
+                            A <span class="text-white font-bold">AXION Premium Maintenance</span> é uma oficina especializada nas marcas Mercedes-Benz, Audi, BMW e Volvo. Localizada em Itatiba – SP, atendemos clientes que buscam padrão técnico elevado fora do ambiente de concessionária.
+                        </p>
+                        <p class="text-medium-gray text-sm leading-relaxed text-justify">
+                            Trabalhamos com manutenção preventiva inteligente e processos bem definidos, seguindo rigorosamente as especificações das montadoras.
+                        </p>
+                    </div>
+                    <div class="glass-card p-8 md:p-10 border-tech">
+                        <h4 class="font-tech text-xs tracking-[0.2em] text-white uppercase mb-8 pb-4 border-b border-white/10">Diferenciais AXION:</h4>
+                        <ul class="space-y-6">
+                            <li class="flex items-start gap-4">
+                                <span class="copper-detail font-tech text-lg">01.</span>
+                                <div>
+                                    <p class="text-white font-bold uppercase italic text-sm">Padrão Alemão</p>
+                                    <p class="text-xs text-medium-gray mt-1">Ferramental específico para o Big Three alemão.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <span class="copper-detail font-tech text-lg">02.</span>
+                                <div>
+                                    <p class="text-white font-bold uppercase italic text-sm">Transparência</p>
+                                    <p class="text-xs text-medium-gray mt-1">Relatórios técnicos detalhados e documentados.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- PAGE: O PROTOCOLO -->
+    <main id="page-protocolo" class="hidden-page pt-32 pb-20 page-fade">
+        <div class="max-w-6xl mx-auto px-6">
+            <header class="mb-20">
+                <h2 class="font-tech text-xs tracking-[0.5em] uppercase copper-detail mb-4">Metodologia</h2>
+                <h3 class="text-5xl font-black italic text-white uppercase leading-tight">Protocolo <br><span class="gold-detail">AXION 360</span></h3>
+            </header>
+
+            <div class="space-y-24">
+                <div class="grid md:grid-cols-2 gap-10 items-center">
+                    <div class="protocol-step">
+                        <h4 class="text-2xl font-bold text-white uppercase italic mb-4">01: Telemetria</h4>
+                        <p class="text-sm text-tech-light-gray leading-relaxed">Mapeamento de rede CAN com interfaces licenciadas (ISTA, XENTRY) para diagnóstico real.</p>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&q=80&w=800" class="protocol-image" alt="Diagnóstico">
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-10 items-center">
+                    <div class="md:order-last protocol-step">
+                        <h4 class="text-2xl font-bold text-white uppercase italic mb-4">02: Física Térmica</h4>
+                        <p class="text-sm text-tech-light-gray leading-relaxed">Uso de termografia para identificar fadiga de materiais e falhas de arrefecimento antes que ocorram.</p>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1486006920555-c77dcf18193b?auto=format&fit=crop&q=80&w=800" class="protocol-image" alt="Termografia">
+                </div>
+            </div>
+            
+            <div class="mt-20 text-center">
+                <button onclick="showPage('home')" class="text-zinc-500 font-tech text-[10px] uppercase tracking-widest hover:text-white transition">← Voltar para o Início</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- PAGE: ENGENHARIA DE MARCAS -->
+    <main id="page-engenharia" class="hidden-page pt-32 pb-20 page-fade">
+        <div class="max-w-7xl mx-auto px-6">
+            <header class="mb-16">
+                <h2 class="font-tech text-xs tracking-[0.5em] uppercase copper-detail mb-4">Specialization</h2>
+                <h3 class="text-5xl font-black italic text-white uppercase">Expertise por <br><span class="gold-detail">Engenharia</span></h3>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="brand-card">
+                    <h4 class="text-2xl font-black text-white mb-2 italic">BMW Group</h4>
+                    <p class="text-xs font-tech copper-detail mb-4 uppercase tracking-widest">N-Series | B-Series | S-Series</p>
+                    <p class="text-sm text-medium-gray">Vanos, Valvetronic e transmissões ZF.</p>
+                </div>
+                <div class="brand-card">
+                    <h4 class="text-2xl font-black text-white mb-2 italic">Mercedes-Benz</h4>
+                    <p class="text-xs font-tech copper-detail mb-4 uppercase tracking-widest">AMG | BlueEfficiency</p>
+                    <p class="text-sm text-medium-gray">Airmatic e eletrónica modular SAM.</p>
+                </div>
+                <div class="brand-card">
+                    <h4 class="text-2xl font-black text-white mb-2 italic">Audi / VW</h4>
+                    <p class="text-xs font-tech copper-detail mb-4 uppercase tracking-widest">TFSI | TSI | DSG</p>
+                    <p class="text-sm text-medium-gray">Descarbonização e mecatrónica DSG.</p>
+                </div>
+                <div class="brand-card">
+                    <h4 class="text-2xl font-black text-white mb-2 italic">Volvo</h4>
+                    <p class="text-xs font-tech copper-detail mb-4 uppercase tracking-widest">Drive-E | Hybrid</p>
+                    <p class="text-sm text-medium-gray">Sistemas híbridos e segurança ativa.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- PAGE: GALERIA -->
+    <main id="page-galeria" class="hidden-page pt-32 pb-20 page-fade">
+        <div class="max-w-7xl mx-auto px-6">
+            <header class="mb-16">
+                <h2 class="font-tech text-xs tracking-[0.5em] uppercase copper-detail mb-4">Portfolio</h2>
+                <h3 class="text-5xl font-black italic text-white uppercase">Galeria <br><span class="gold-detail">Técnica</span></h3>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=800" alt="Porsche Maintenance">
+                    <div class="gallery-overlay">
+                        <span class="font-tech text-[10px] copper-detail uppercase">Componentes OEM</span>
+                        <h5 class="text-white font-bold italic uppercase">Precisão Técnica</h5>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1632733711679-5292d7700077?auto=format&fit=crop&q=80&w=800" alt="AMG Engine">
+                    <div class="gallery-overlay">
+                        <span class="font-tech text-[10px] copper-detail uppercase">Mercedes-AMG</span>
+                        <h5 class="text-white font-bold italic uppercase">Calibração</h5>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&q=80&w=800" alt="BMW B58 Engine">
+                    <div class="gallery-overlay">
+                        <span class="font-tech text-[10px] copper-detail uppercase">BMW M Power</span>
+                        <h5 class="text-white font-bold italic uppercase">Performance</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-20 border-t border-white/5 text-center">
+        <p class="text-[10px] text-zinc-600 font-tech tracking-[0.4em] uppercase mb-4">
+            AXION PREMIUM | ITATIBA - SP | ALTA ENGENHARIA
+        </p>
+        <div class="flex justify-center gap-6">
+            <a href="https://wa.me/5511916319891" target="_blank" class="text-zinc-500 hover:text-white transition text-xs font-tech uppercase tracking-widest">WhatsApp</a>
+            <a href="#" class="text-zinc-500 hover:text-white transition text-xs font-tech uppercase tracking-widest">Instagram</a>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            const pages = ['home', 'protocolo', 'engenharia', 'galeria'];
+            pages.forEach(p => {
+                const el = document.getElementById('page-' + p);
+                if (el) el.classList.add('hidden-page');
+            });
+            const targetPage = document.getElementById('page-' + pageId);
+            if (targetPage) targetPage.classList.remove('hidden-page');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Garante que o site comece sempre na Home
+        window.onload = () => showPage('home');
+    </script>
+</body>
+</html>
